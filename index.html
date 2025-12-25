@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Christmas Gift</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ffd6e8, #ffffff);
+      text-align: center;
+      color: #e60073;
+      overflow-x: hidden;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    /* Page 1 visible by default */
+    #page1 {
+      display: flex;
+    }
+
+    /* 🎅 Santa running in sky */
+    .sky {
+      position: absolute;
+      top: 15px;
+      width: 100%;
+      height: 120px;
+      overflow: hidden;
+    }
+
+    .santa-run {
+      position: absolute;
+      width: 120px;
+      left: -150px;
+      animation: santaFly 8s linear infinite;
+    }
+
+    @keyframes santaFly {
+      from { left: -150px; }
+      to { left: 100%; }
+    }
+
+    /* 🎁 Gift */
+    .gift {
+      width: 220px;
+      max-width: 80%;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+      margin-top: 120px;
+    }
+
+    .gift.opened {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 28px;
+      display: none;
+      color: #ff4d88;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 14px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4d88;
+      color: white;
+    }
+
+    /* 📦 PAGE 2 BOXES (1 2 3 / 4 5 6) */
+    .boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 90px);
+      grid-template-rows: repeat(2, 60px);
+      gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .box {
+      background: white;
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 16px;
+      color: #e60073;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PAGE 1 -->
+  <div id="page1" class="page">
+
+    <div class="sky">
+      <img src="santa.png" class="santa-run" alt="Santa running">
+    </div>
+
+    <h1>Tap the Gift 🎁</h1>
+
+    <img
+      src="gift.png"
+      class="gift"
+      id="gift"
+      onclick="openGift()"
+      alt="Christmas Gift"
+    >
+
+    <div class="message" id="giftMessage">
+      🎄 Merry Christmas 🎄
+    </div>
+
+    <button id="nextBtn" onclick="goPage2()" style="display:none;">
+      Next
+    </button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div id="page2" class="page">
+    <h1>Tap Each Box 💗</h1>
+
+    <div class="boxes">
+      <div class="box" onclick="this.innerText='thank'">1</div>
+      <div class="box" onclick="this.innerText='you'">2</div>
+      <div class="box" onclick="this.innerText='so'">3</div>
+      <div class="box" onclick="this.innerText='much'">4</div>
+      <div class="box" onclick="this.innerText='for'">5</div>
+      <div class="box" onclick="this.innerText='being part of me'">6</div>
+    </div>
+
+    <button onclick="goPage3()">Next</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div id="page3" class="page">
+    <h1>🎄 Christmas Wishes 🎄</h1>
+    <p>
+      May your Christmas be filled with love,<br>
+      happiness, and beautiful moments 💕<br><br>
+      Thank you so much for being<br>
+      a special part of my life ✨
+    </p>
+  </div>
+
+  <script>
+    function openGift() {
+      document.getElementById("gift").classList.add("opened");
+      document.getElementById("giftMessage").style.display = "block";
+      document.getElementById("nextBtn").style.display = "inline-block";
+    }
+
+    function goPage2() {
+      document.getElementById("page1").style.display = "none";
+      document.getElementById("page2").style.display = "flex";
+    }
+
+    function goPage3() {
+      document.getElementById("page2").style.display = "none";
+      document.getElementById("page3").style.display = "flex";
+    }
+  </script>
+
+</body>
+</html>
